@@ -8,6 +8,8 @@
 
 #import "LNSplitViewController.h"
 
+NSNotificationName const LNSplitViewControllerDidChangeCollapsedStateNotification = @"LNSplitViewControllerDidChangeCollapsedStateNotification";
+
 @implementation LNSplitViewController
 
 - (void)viewDidLoad
@@ -27,23 +29,40 @@
 	}
 }
 
-- (void)willTransitionToTraitCollection:(UITraitCollection *)newCollection withTransitionCoordinator:(id<UIViewControllerTransitionCoordinator>)coordinator
-{
-	if(newCollection.userInterfaceIdiom != UIUserInterfaceIdiomPhone)
-	{
-		return;
-	}
-	
-	[super willTransitionToTraitCollection:newCollection withTransitionCoordinator:coordinator];
-	
-	if(newCollection.horizontalSizeClass == UIUserInterfaceSizeClassCompact)
-	{
-		[self.presentingViewController dismissViewControllerAnimated:NO completion:nil];
-	}
-}
-
 @end
 
 @implementation LNSplitViewControllerPrimaryPopup @end
 @implementation LNSplitViewControllerSecondaryPopup @end
 @implementation LNSplitViewControllerGlobalPopup @end
+@interface LNSplitViewControllerAllPopup () <UISplitViewControllerDelegate> @end
+
+@implementation LNSplitViewControllerAllPopup
+
+- (void)viewDidLoad
+{
+	[super viewDidLoad];
+	
+	self.delegate = self;
+}
+
+- (void)viewIsAppearing:(BOOL)animated
+{
+	[super viewIsAppearing:animated];
+	
+	if(self.isCollapsed)
+	{
+		[NSNotificationCenter.defaultCenter postNotificationName:LNSplitViewControllerDidChangeCollapsedStateNotification object:self];
+	}
+}
+
+- (void)splitViewControllerDidCollapse:(UISplitViewController *)svc
+{
+	[NSNotificationCenter.defaultCenter postNotificationName:LNSplitViewControllerDidChangeCollapsedStateNotification object:self];
+}
+
+- (void)splitViewControllerDidExpand:(UISplitViewController *)svc
+{
+	[NSNotificationCenter.defaultCenter postNotificationName:LNSplitViewControllerDidChangeCollapsedStateNotification object:self];
+}
+
+@end

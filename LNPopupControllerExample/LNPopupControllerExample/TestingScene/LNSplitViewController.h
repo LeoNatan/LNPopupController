@@ -12,10 +12,13 @@ NS_ASSUME_NONNULL_BEGIN
 
 @class LNSplitViewController;
 
+extern NSNotificationName const LNSplitViewControllerDidChangeCollapsedStateNotification;
+
 @interface LNSplitViewController : UISplitViewController @end
 
 @interface LNSplitViewControllerPrimaryPopup : LNSplitViewController @end
 @interface LNSplitViewControllerSecondaryPopup : LNSplitViewController @end
 @interface LNSplitViewControllerGlobalPopup : LNSplitViewController @end
+@interface LNSplitViewControllerAllPopup : LNSplitViewController @end
 
 NS_ASSUME_NONNULL_END

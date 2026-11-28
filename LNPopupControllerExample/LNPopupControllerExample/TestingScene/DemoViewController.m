@@ -84,6 +84,14 @@
 	__weak IBOutlet UIButton* _hidePopupBarButton;
 	
 	BOOL _alreadyPresentedAutomatically;
+	__weak UIViewController* _popupTargetVC;
+}
+
+- (void)awakeFromNib
+{
+	[super awakeFromNib];
+	
+	[NSNotificationCenter.defaultCenter addObserver:self selector:@selector(_splitViewControllerDidChangeCollapsedState:) name:LNSplitViewControllerDidChangeCollapsedStateNotification object:nil];
 }
 
 - (UITabBarItem *)tabBarItem
@@ -384,7 +392,7 @@
 	_galleryButton.hidden = [self.parentViewController isKindOfClass:[UINavigationController class]];
 	_nextButton.hidden = self.navigationController == nil || self.splitViewController != nil;
 	
-	if(self.tabBarController == nil || self.navigationController.topViewController == self.navigationController.viewControllers.firstObject)
+	if(self.tabBarController == nil || self.navigationController.tabBarController != self.tabBarController || self.navigationController.topViewController == self.navigationController.viewControllers.firstObject)
 	{
 		[self _presentBar:nil animated:NO];
 	}
@@ -562,6 +570,60 @@
 	}
 }
 
+- (BOOL)_isNonSidebarInAllPopupSplitViewController
+{
+	UISplitViewController* svc = self.splitViewController;
+	if([svc isKindOfClass:LNSplitViewControllerAllPopup.class] == NO)
+	{
+		return NO;
+	}
+	
+	UIViewController* primary = [svc viewControllerForColumn:UISplitViewControllerColumnPrimary];
+	if(primary == self)
+	{
+		return NO;
+	}
+	
+	if([primary isKindOfClass:UINavigationController.class] && [(UINavigationController*)primary viewControllers].firstObject == self)
+	{
+		return NO;
+	}
+	
+	return YES;
+}
+
+- (void)_splitViewControllerDidChangeCollapsedState:(NSNotification*)note
+{
+#if LNPOPUP
+	UISplitViewController* svc = note.object;
+	if(self.splitViewController != svc || [svc isKindOfClass:LNSplitViewControllerAllPopup.class] == NO)
+	{
+		return;
+	}
+	
+	if(self._isNonSidebarInAllPopupSplitViewController == NO)
+	{
+		if(svc.isCollapsed)
+		{
+			[self _presentBar:nil animated:NO];
+		}
+		
+		return;
+	}
+	
+	if(svc.isCollapsed)
+	{
+		[_popupTargetVC dismissPopupBarAnimated:NO completion:nil];
+		_popupTargetVC = nil;
+		_alreadyPresentedAutomatically = NO;
+	}
+	else if(self.viewIfLoaded.window != nil)
+	{
+		[self _presentBar:nil animated:NO];
+	}
+#endif
+}
+
 - (UIViewController*)_targetVCForPopup
 {
 	void (^block)(DemoViewController* ,NSString*) = ^ (DemoViewController* self, NSString* title) {
@@ -581,6 +643,12 @@
 			[self setContentUnavailableConfiguration:config];
 		}
 	};
+	
+	//In a collapsed split view controller, present only the sidebar popup bar.
+	if(self.splitViewController.isCollapsed && self._isNonSidebarInAllPopupSplitViewController)
+	{
+		return nil;
+	}
 	
 	if([self.splitViewController isKindOfClass:LNSplitViewControllerPrimaryPopup.class] && self.navigationController != [self.splitViewController viewControllerForColumn:UISplitViewControllerColumnPrimary])
 	{
@@ -662,6 +730,12 @@
 	
 	if(targetVC == nil)
 	{
+		if(self._isNonSidebarInAllPopupSplitViewController)
+		{
+			//Reset memory for expanding split view controller.
+			_alreadyPresentedAutomatically = NO;
+		}
+		
 		return;
 	}
 	
@@ -940,6 +1014,7 @@
 	
 	targetVC.popupPresentationDelegate = self;
 	[targetVC presentPopupBarWithContentViewController:demoVC animated:animated completion:nil];
+	_popupTargetVC = targetVC;
 #else
 	if(@available(iOS 26.0, *))
 	{

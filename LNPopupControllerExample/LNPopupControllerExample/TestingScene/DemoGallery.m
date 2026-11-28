@@ -129,18 +129,6 @@
 
 - (BOOL)shouldPerformSegueWithIdentifier:(NSString *)identifier sender:(id)sender
 {
-	if([identifier hasPrefix:@"split"] && self.traitCollection.horizontalSizeClass == UIUserInterfaceSizeClassCompact)
-	{
-		if(self.traitCollection.userInterfaceIdiom != UIUserInterfaceIdiomPhone)
-		{
-			return YES;
-		}
-		
-		[self.tableView deselectRowAtIndexPath:self.tableView.indexPathForSelectedRow animated:NO];
-		
-		return NO;
-	}
-	
 	return YES;
 }
 
