@@ -213,13 +213,15 @@ NS_SWIFT_UI_ACTOR
 
 /// Enables or disables opening the popup over the containing split view controller, if any.
 ///
-/// By default, when a popup presentation container controller is part of a split view controller scene, the popup will open within the bounds of the container controller. Set this property to `true` to open the popup over the entire containing split view controller. The popup bar will remain within the container's bounds.
+/// By default, the popup will open over the entire containing split view controller. Set this property to `false` to have the popup open within the bounds of the container controller.
+///
+/// The popup bar will remain within the container's bounds.
 ///
 /// This is different from `UISplitViewController.popupBarAvoidsPrimaryColumn`, which targets scenes where the split view controller itself is the popup presentation container.
 ///
 /// Supported on iOS 26.0 and later.
 ///
-/// Defaults to `false` on iOS and `true` on macOS Catalyst.
+/// Defaults to `true`.
 @property (nonatomic, assign) BOOL popupOpensOverSplitViewController;
 
 @end
@@ -367,13 +369,15 @@ NS_SWIFT_UI_ACTOR
 
 /// Enables or disables adjusting the popup bar's frame to avoid the primary column.
 ///
-/// By default, a popup bar is presented within the bounds of the entire popup presentation container controller. In certain cases, where a split view controller is the popup presentation container, it can be beneficial to avoid the primary column when in `UISplitViewController.DisplayMode.OneBesideSecondary` or `UISplitViewController.DisplayMode.TwoBesideSecondary` display modes. When enabled, the popup bar will avoid the primary column. The popup will open over the entire split view controller's bounds.
+/// By default, a popup bar will attempt to avoid the primary column when the split view controller is in `UISplitViewController.DisplayMode.OneBesideSecondary` or `UISplitViewController.DisplayMode.TwoBesideSecondary` display modes.
 ///
-/// This is different from `UIViewController.popupOpensOverSplitViewController`, which is intended for scenes where the popup presentation container is contained within a split view controller.
+/// The popup will open over the entire split view controller's bounds.
+///
+/// This is different from `UIViewController.popupOpensOverSplitViewController`, which is intended for scenes where the popup presentation container is contained within a split view controller column.
 ///
 /// Supported on iOS 26.0 and later, with modern split views (`init(style:)`).
 ///
-/// Defaults to `false` on iOS and `true` on macOS Catalyst.
+/// Defaults to `true`.
 @property (nonatomic, assign) BOOL popupBarAvoidsPrimaryColumn;
 
 @end
