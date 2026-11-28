@@ -197,7 +197,12 @@ static const void* frozenAvoidPrimaryColumnValueKey = &frozenAvoidPrimaryColumnV
 	{
 		return NO;
 	}
-	
+
+	if(self.isCollapsed)
+	{
+		return NO;
+	}
+
 	static NSArray* supportedDisplayModes = @[@(UISplitViewControllerDisplayModeOneBesideSecondary), @(UISplitViewControllerDisplayModeTwoBesideSecondary)];
 	
 	return visible && [supportedDisplayModes containsObject:@(displayMode)];

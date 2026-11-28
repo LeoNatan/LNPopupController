@@ -997,6 +997,26 @@ void __LNViewControllerCopySystemSafeAreaGeometry(UIViewController* source, UIVi
 	}
 }
 
+- (void)_ln_popup_viewDidMoveToWindow
+{
+	if(self._ln_popupController_nocreate == nil || self._ln_popupController_nocreate.popupControllerInternalState == LNPopupPresentationStateBarHidden)
+	{
+		return;
+	}
+	
+	LNPopupContentView* contentView = self._ln_popupController_nocreate.popupContentView;
+	if(contentView.superview == nil || [contentView isDescendantOfView:self.view])
+	{
+		return;
+	}
+	
+	//Collapse support in UISplitViewController
+	if(self.view.window == nil)
+	{
+		[self.view addSubview:contentView];
+	}
+}
+
 - (_LNPopupBarBackgroundView*)_ln_bottomBarExtension_nocreate
 {
 	return objc_getAssociatedObject(self, LNPopupBarExtensionView);
