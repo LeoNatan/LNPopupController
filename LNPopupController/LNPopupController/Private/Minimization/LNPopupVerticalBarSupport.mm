@@ -212,6 +212,44 @@ static void __LNPopupInstallContainerStatusBarAxisSupport(void) API_AVAILABLE(io
 		return;
 	}
 	
+	//_childViewControllerForStatusBarAxis
+	Method cVCFSBAM = class_getInstanceMethod(UIViewController.class, cVCFSBASEL);
+	static UIViewController* (*orig_cVCFSBA)(id, SEL) = reinterpret_cast<decltype(orig_cVCFSBA)>(method_getImplementation(cVCFSBAM));
+	method_setImplementation(cVCFSBAM, imp_implementationWithBlock(^UIViewController*(UIViewController* _self) {
+		UIViewController* rv = orig_cVCFSBA(_self, cVCFSBASEL);
+		if(rv != nil || __ln_resolvingUnderlyingStatusBarAxis)
+		{
+			return rv;
+		}
+		
+		UIViewController* containerController = nil;
+		UIViewController* statusBarController = _self.childViewControllerForStatusBarStyle;
+		while(statusBarController != nil)
+		{
+			containerController = statusBarController.popupPresentationContainerViewController;
+			if(containerController != nil && containerController.popupContentViewController == statusBarController)
+			{
+				break;
+			}
+			
+			containerController = nil;
+			statusBarController = statusBarController.childViewControllerForStatusBarStyle;
+		}
+		
+		if(containerController == nil || containerController == _self)
+		{
+			return nil;
+		}
+		
+		UIViewController* child = containerController;
+		while(child != nil && child.parentViewController != _self)
+		{
+			child = child.parentViewController;
+		}
+		
+		return child;
+	}));
+	
 	class_addMethod(cls, cVCFSBASEL, imp_implementationWithBlock(^ UIViewController* (UIViewController* _self) {
 		if(__ln_resolvingUnderlyingStatusBarAxis == NO && [_self _ln_childViewControllerForStatusBarLogic] != nil)
 		{
