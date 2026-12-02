@@ -81,6 +81,7 @@
 
 - (void)setContentsGravity:(CALayerContentsGravity)contentsGravity
 {
+	[super setContentsGravity:contentsGravity];
 	[_imageContentsLayer setContentsGravity:contentsGravity];
 }
 
