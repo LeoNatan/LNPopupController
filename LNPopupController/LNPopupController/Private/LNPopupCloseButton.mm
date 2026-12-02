@@ -225,6 +225,7 @@ __attribute__((objc_direct_members))
 	self.layer.shadowOpacity = 0;
 	self.layer.shadowRadius = 0;
 	self.layer.shadowOffset = CGSizeMake(0, 0);
+	self.layer.cornerRadius = 0;
 	self.layer.masksToBounds = NO;
 }
 

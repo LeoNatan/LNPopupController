@@ -2477,9 +2477,16 @@ id __LNPopupEmptyBlurFilter(void)
 	{
 		customController.popupController = nil;
 	}
-	else
+	else if(customController != nil)
 	{
 		customController.popupController = self;
+	}
+	else if(_currentPopupItem != nil)
+	{
+		for(NSString* key in __LNPopupItemObservedKeys)
+		{
+			[self _popupItem:_currentPopupItem didChangeToValue:[_currentPopupItem valueForKey:key] forKey:key];
+		}
 	}
 }
 

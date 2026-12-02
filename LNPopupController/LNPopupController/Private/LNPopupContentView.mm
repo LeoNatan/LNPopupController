@@ -381,9 +381,9 @@
 			if(_popupCloseButtonTopConstraint == nil)
 			{
 				_popupCloseButtonTopConstraint = [self.popupCloseButton.topAnchor constraintEqualToAnchor:self.contentView.topAnchor];
-				
-				[NSLayoutConstraint activateConstraints:@[_popupCloseButtonTopConstraint]];
 			}
+
+			_popupCloseButtonTopConstraint.active = YES;
 			
 			if(_popupCloseButtonLeadingConstraint == nil)
 			{
@@ -610,6 +610,8 @@
 				
 				topConstant = leadingFrame.origin.y - 4;
 			}
+
+			topConstant = MAX(12, topConstant);
 		}
 	}
 	else

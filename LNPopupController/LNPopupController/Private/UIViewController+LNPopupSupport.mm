@@ -541,7 +541,7 @@ static const void* _LNPopupContentControllerDiscoveredTransitionView = &_LNPopup
 		return -7.0;
 	}
 	
-	if(self.view.window.safeAreaInsets.bottom == 0)
+	if(self.view.safeAreaInsets.bottom - _LNPopupSafeAreaInsets(self).bottom == 0)
 	{
 		return LNPopupEnvironmentHasGlass() ? -10.0 : -4.0;
 	}
