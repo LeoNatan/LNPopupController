@@ -3343,7 +3343,7 @@ static void* wrapperDelegateKey = &wrapperDelegateKey;
 		_LNPopupSplitViewDelegateWrapper* wrapper = (id)orig_delegateGetter(self, @selector(delegate));
 		if(wrapper == nil || [wrapper isKindOfClass:_LNPopupSplitViewDelegateWrapper.class] == NO)
 		{
-			[self setDelegate:nil];
+			[self setDelegate:(id)wrapper];
 		}
 	}
 	
