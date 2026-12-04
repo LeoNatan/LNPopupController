@@ -7,19 +7,13 @@
 //
 
 #import <UIKit/UIKit.h>
+#import <LNPopupController/LNPopupContentView.h>
 
 @class LNPopupBar;
 @class LNPopupController;
 
 CF_EXTERN_C_BEGIN
 NS_ASSUME_NONNULL_BEGIN
-
-typedef struct {
-	CGSize leftBottom;
-	CGSize rightBottom;
-	CGSize rightTop;
-	CGSize leftTop;
-} LNPopupViewCorners;
 
 extern UIEdgeInsets __LNPopupEnvironmentLayoutInsets(UIView* containerView, BOOL limitToSafeAreas);
 

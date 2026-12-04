@@ -20,6 +20,24 @@ NS_SWIFT_UI_ACTOR
 
 @end
 
+/// The corner radii of a view.
+typedef struct __attribute__((objc_boxable)) LNPopupViewCorners {
+	CGSize leftBottom;
+	CGSize rightBottom;
+	CGSize rightTop;
+	CGSize leftTop;
+} LNPopupViewCorners;
+
+@interface NSValue (LNPopupViewCornersSupport)
+
+/// Creates a value object containing the specified corner radii.
++ (NSValue*)valueWithViewCorners:(LNPopupViewCorners)corners;
+
+/// The corner radii contained in the value object.
+@property (nonatomic, readonly) LNPopupViewCorners viewCornersValue;
+
+@end
+
 NS_SWIFT_UI_ACTOR
 /// Holds the popup content container view, as well as the popup close button and the popup interaction gesture recognizer.
 @interface LNPopupContentView : UIView <UIAppearanceContainer>
@@ -82,6 +100,20 @@ NS_SWIFT_UI_ACTOR
 ///
 /// - Note: This does not disable popup image transitions.
 @property(nonatomic, assign) BOOL allowsContentTransition;
+
+/// Explicitly sets the popup close button layout margins to a boxed `NSDirectionalEdgeInsets` value.
+///
+/// Set to `nil` to use the system layout.
+///
+/// - Note: Only set this in cases where the default system behavior is insufficient.
+@property (nonatomic, strong, nullable) NSValue* /* NSDirectionalEdgeInsets */ closeButtonLayoutMargins NS_REFINED_FOR_SWIFT;
+
+/// Explicitly sets the corner values of the popup content view to a boxed `LNPopupViewCorners` value.
+///
+/// Set to `nil` to use the system corner configuration.
+///
+/// - Note: Only set this in cases where the default system behavior is insufficient.
+@property (nonatomic, strong, nullable) NSValue* /* LNPopupViewCorners */ cornerValues NS_REFINED_FOR_SWIFT;
 
 @end
 

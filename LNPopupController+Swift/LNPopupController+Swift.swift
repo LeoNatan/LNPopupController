@@ -290,6 +290,37 @@ extension LNPopupBar {
 }
 
 public
+extension LNPopupContentView {
+	/// Explicitly sets the popup close button layout margins.
+	///
+	/// Set to `nil` to use the system layout.
+	///
+	/// - Note: Only set this in cases where the default system behavior is insufficient.
+	var closeButtonLayoutMargins: NSDirectionalEdgeInsets? {
+		get {
+			__closeButtonLayoutMargins?.directionalEdgeInsetsValue
+		}
+		set {
+			__closeButtonLayoutMargins = newValue.map { NSValue(directionalEdgeInsets: $0) }
+		}
+	}
+	
+	/// Explicitly sets the corner values of the popup content view.
+	///
+	/// Set to `nil` to use the system corner configuration.
+	///
+	/// - Note: Only set this in cases where the default system behavior is insufficient.
+	var cornerValues: LNPopupViewCorners? {
+		get {
+			__cornerValues?.viewCornersValue
+		}
+		set {
+			__cornerValues = newValue.map { NSValue(viewCorners: $0) }
+		}
+	}
+}
+
+public
 extension UITraitCollection {
 	/// The popup bar environment represents whether a given trait collection is from a popup bar, a view in a custom popup bar or a popup content view controller.
 	var popupBarEnvironment: LNPopupBar.Environment {
@@ -326,4 +357,25 @@ extension EnvironmentValues {
 	}
 }
 
-
+public
+extension LNPopupViewCorners {
+	/// Creates corner radii with the same circular radius for all corners.
+	/// - Parameter radius: The radius of each corner.
+	init(radius: CGFloat) {
+		let size = CGSize(width: radius, height: radius)
+		self.init(leftBottom: size, rightBottom: size, rightTop: size, leftTop: size)
+	}
+	
+	/// Creates corner radii with a circular radius for each corner.
+	/// - Parameters:
+	///   - leftBottom: The radius of the bottom-left corner.
+	///   - rightBottom: The radius of the bottom-right corner.
+	///   - rightTop: The radius of the top-right corner.
+	///   - leftTop: The radius of the top-left corner.
+	init(leftBottom: CGFloat, rightBottom: CGFloat, rightTop: CGFloat, leftTop: CGFloat) {
+		self.init(leftBottom: CGSize(width: leftBottom, height: leftBottom), rightBottom: CGSize(width: rightBottom, height: rightBottom), rightTop: CGSize(width: rightTop, height: rightTop), leftTop: CGSize(width: leftTop, height: leftTop))
+	}
+	
+	/// Corner radii with a zero radius for all corners.
+	static let zero = LNPopupViewCorners()
+}
