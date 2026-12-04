@@ -310,7 +310,7 @@
                     <navigationItem key="navigationItem" title="LNPopupController" largeTitleDisplayMode="always" id="JYD-6c-4Kf">
                         <barButtonItem key="rightBarButtonItem" title="Settings" image="gears" id="PjS-ok-m0Q">
                             <connections>
-                                <segue destination="Rxt-Jt-GTT" kind="presentation" identifier="Settings" modalPresentationStyle="pageSheet" id="hNg-w3-Zdw"/>
+                                <segue destination="Rxt-Jt-GTT" kind="presentation" identifier="Settings" modalPresentationStyle="fullScreen" id="hNg-w3-Zdw"/>
                             </connections>
                         </barButtonItem>
                     </navigationItem>

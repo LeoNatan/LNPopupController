@@ -74,6 +74,10 @@
 		39D6C8BD2B2D02B500F53E70 /* SettingsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39D6C8BA2B2D02B500F53E70 /* SettingsViewController.swift */; };
 		39D6C8BE2B2D02B500F53E70 /* SettingsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39D6C8BA2B2D02B500F53E70 /* SettingsViewController.swift */; };
 		39DDA0AE230D5F63007DCCD8 /* MapKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 39DDA0AD230D5F63007DCCD8 /* MapKit.framework */; };
+		39DF13CF30BF7EAD0002F44C /* SettingsLivePreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39DF13CE30BF7EA00002F44C /* SettingsLivePreview.swift */; };
+		39DF13D030BF7EAD0002F44C /* SettingsLivePreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39DF13CE30BF7EA00002F44C /* SettingsLivePreview.swift */; };
+		39DF13D230BFAA4D0002F44C /* Settings.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 39DF13D130BFAA4D0002F44C /* Settings.xcassets */; };
+		39DF13D330BFAA4D0002F44C /* Settings.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 39DF13D130BFAA4D0002F44C /* Settings.xcassets */; };
 		39F031B02E8FC0DD0079F2FD /* CustomContainer.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 39F031AF2E8FC0DD0079F2FD /* CustomContainer.storyboard */; };
 		39F031B12E8FC0DD0079F2FD /* CustomContainer.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 39F031AF2E8FC0DD0079F2FD /* CustomContainer.storyboard */; };
 		39F031B32E8FC2770079F2FD /* CustomContainerController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39F031B22E8FC2770079F2FD /* CustomContainerController.swift */; };
@@ -201,6 +205,8 @@
 		39D6C8BA2B2D02B500F53E70 /* SettingsViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = SettingsViewController.swift; path = ../../../LNPopupSettings/SettingsViewController.swift; sourceTree = "<group>"; };
 		39DB52F01B5823480061C589 /* LNPopupController.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = LNPopupController.xcodeproj; path = ../LNPopupController/LNPopupController.xcodeproj; sourceTree = "<group>"; };
 		39DDA0AD230D5F63007DCCD8 /* MapKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MapKit.framework; path = System/Library/Frameworks/MapKit.framework; sourceTree = SDKROOT; };
+		39DF13CE30BF7EA00002F44C /* SettingsLivePreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsLivePreview.swift; sourceTree = "<group>"; };
+		39DF13D130BFAA4D0002F44C /* Settings.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Settings.xcassets; path = ../../../LNPopupSettings/Settings.xcassets; sourceTree = "<group>"; };
 		39F031AF2E8FC0DD0079F2FD /* CustomContainer.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = CustomContainer.storyboard; sourceTree = "<group>"; };
 		39F031B22E8FC2770079F2FD /* CustomContainerController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomContainerController.swift; sourceTree = "<group>"; };
 		39F5ACD42EA583F2002EF1E6 /* PlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerView.swift; sourceTree = "<group>"; };
@@ -243,10 +249,12 @@
 		3908C3491E7C9E8A00451B5D /* Settings */ = {
 			isa = PBXGroup;
 			children = (
+				39DF13CE30BF7EA00002F44C /* SettingsLivePreview.swift */,
 				39B0DFED2B1819BC008CCF36 /* Settings.storyboard */,
 				39D6C8B82B2D02B500F53E70 /* SettingKeys.h */,
 				39D6C8B92B2D02B500F53E70 /* SettingKeys.m */,
 				39D6C8BA2B2D02B500F53E70 /* SettingsViewController.swift */,
+				39DF13D130BFAA4D0002F44C /* Settings.xcassets */,
 			);
 			path = Settings;
 			sourceTree = "<group>";
@@ -544,6 +552,7 @@
 				39B0DFEE2B1819C2008CCF36 /* ManualLayoutScene.storyboard in Resources */,
 				39A8BE90300B4358001B1E10 /* LNPopupController.icon in Resources */,
 				39B0DFE62B1819A9008CCF36 /* MapScene.storyboard in Resources */,
+				39DF13D330BFAA4D0002F44C /* Settings.xcassets in Resources */,
 				39B0DFEA2B1819BC008CCF36 /* Settings.storyboard in Resources */,
 				392E2AC52AD5CAB600944CB2 /* LaunchScreen.storyboard in Resources */,
 				39277A171B58228000293F95 /* Assets.xcassets in Resources */,
@@ -561,6 +570,7 @@
 				39B0DFE72B1819A9008CCF36 /* MapScene.storyboard in Resources */,
 				39B0DFEB2B1819BC008CCF36 /* Settings.storyboard in Resources */,
 				39FAFC4F24E71A6C008BBC2D /* Assets.xcassets in Resources */,
+				39DF13D230BFAA4D0002F44C /* Settings.xcassets in Resources */,
 				39F031B12E8FC0DD0079F2FD /* CustomContainer.storyboard in Resources */,
 				39FAFC5024E71A6C008BBC2D /* Main.storyboard in Resources */,
 				39A8BE91300B4358001B1E10 /* LNPopupController.icon in Resources */,
@@ -591,6 +601,7 @@
 				394E1AA7276C014900C5BE31 /* LNPopupDemoContextMenuInteraction.m in Sources */,
 				39277A091B58228000293F95 /* main.m in Sources */,
 				39D6C8BB2B2D02B500F53E70 /* SettingKeys.m in Sources */,
+				39DF13D030BF7EAD0002F44C /* SettingsLivePreview.swift in Sources */,
 				39837A201B756F1A004D2DA9 /* RandomColors.m in Sources */,
 				393F23291E16CF90000E969D /* LocationsController.swift in Sources */,
 				39B645EB2CA5A97B00AB038B /* ScrollingColorsPageViewController.swift in Sources */,
@@ -635,6 +646,7 @@
 				39B645EE2CA5AA1300AB038B /* PageCardViewController.swift in Sources */,
 				39FAFC4424E71A6C008BBC2D /* MusicTabBarController.swift in Sources */,
 				39F5ACD62EA583F8002EF1E6 /* PlayerView.swift in Sources */,
+				39DF13CF30BF7EAD0002F44C /* SettingsLivePreview.swift in Sources */,
 				393C9BD0302D03FB00156261 /* PlayerViewMac.swift in Sources */,
 				39B645F12CA61B0200AB038B /* ScrollingMapViewController.swift in Sources */,
 				39988C772AA1557F00C3BB04 /* SafeSystemImages.m in Sources */,

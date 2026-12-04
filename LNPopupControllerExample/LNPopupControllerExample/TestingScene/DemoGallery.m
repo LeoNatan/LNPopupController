@@ -145,22 +145,16 @@
 
 - (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender
 {
+	if([segue.identifier isEqualToString:@"Settings"])
+	{
+		segue.destinationViewController.modalPresentationStyle = UIModalPresentationPageSheet;
+		[segue.destinationViewController.sheetPresentationController setValue:@YES forKey:@"wantsFullScreen"];
+		[segue.destinationViewController.sheetPresentationController setValue:@YES forKey:@"allowsInteractiveDismissWhenFullScreen"];
+	}
+	
 	if(segue.destinationViewController.modalPresentationStyle != UIModalPresentationFullScreen)
 	{
 		[self.tableView deselectRowAtIndexPath:self.tableView.indexPathForSelectedRow animated:YES];
-	}
-	
-	if([segue.identifier isEqualToString:@"Settings"] && self.traitCollection.userInterfaceIdiom == UIUserInterfaceIdiomPad)
-	{
-		segue.destinationViewController.modalPresentationStyle = UIModalPresentationPopover;
-		if(@available(iOS 16.0, *))
-		{
-			segue.destinationViewController.popoverPresentationController.sourceItem = sender;
-		}
-		else
-		{
-			segue.destinationViewController.popoverPresentationController.barButtonItem = sender;
-		}
 	}
 }
 
