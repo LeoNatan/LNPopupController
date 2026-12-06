@@ -30,6 +30,7 @@ class MapViewController: UIViewController, UISearchBarDelegate {
 	@IBOutlet weak var mapView: MKMapView!
 	@IBOutlet weak var galleryBarButton: UIBarButtonItem!
 	@IBOutlet weak var topVisualEffectView: UIVisualEffectView!
+	private var popupContentNC: UINavigationController!
 	private var popupContentVC: LocationsController!
 
 #if LNPOPUP
@@ -150,12 +151,13 @@ class MapViewController: UIViewController, UISearchBarDelegate {
 			navigationController!.popupContentView.popupCloseButtonStyle = .none
 			navigationController!.popupContentView.backgroundEffect = UIBlurEffect(style: .systemMaterial)
 		}
-		navigationController!.popupInteractionStyle = .customizedSnap(percent: 0.15)
 		
-		popupContentVC = (storyboard!.instantiateViewController(withIdentifier: "PopupContentController") as! LocationsController)
+		popupContentNC = (storyboard!.instantiateViewController(withIdentifier: "PopupContentController") as! UINavigationController)
+		popupContentNC.view.backgroundColor = .clear
+		popupContentVC = (popupContentNC.topViewController as! LocationsController)
 		popupContentVC.tableView.backgroundColor = .clear
 		
-		navigationController!.presentPopupBar(with: self.popupContentVC, animated: animated)
+		navigationController!.presentPopupBar(with: popupContentNC, animated: animated)
 		
 		expand.target = self
 		compress.target = self
@@ -166,7 +168,7 @@ class MapViewController: UIViewController, UISearchBarDelegate {
 	
 	@objc private func clearButtonTapped(_ sender: Any) {
 #if LNPOPUP
-		popupContentVC.popupItem.title = nil
+		popupContentNC.popupItem.title = nil
 		popupContentVC.searchBar.text = nil
 #endif
 	}

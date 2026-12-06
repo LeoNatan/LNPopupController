@@ -10,32 +10,41 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
+        <!--Navigation Controller-->
+        <scene sceneID="pCN-k7-Rm6">
+            <objects>
+                <navigationController storyboardIdentifier="PopupContentController" id="nPC-u1-Hs7" sceneMemberID="viewController">
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="nPB-e5-Jy8" customClass="LocationsNavigationBar" customModule="LNPopupControllerExample" customModuleProvider="target">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="54"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="i0p-MR-604" kind="relationship" relationship="rootViewController" id="rVC-t3-Wc9"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="fRS-g6-Ap0" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="583.5877862595419" y="-9.1549295774647899"/>
+        </scene>
         <!--Locations Controller-->
         <scene sceneID="QnM-zG-mBj">
             <objects>
-                <tableViewController storyboardIdentifier="PopupContentController" id="i0p-MR-604" customClass="LocationsController" customModule="LNPopupControllerExample" customModuleProvider="target" sceneMemberID="viewController">
+                <tableViewController id="i0p-MR-604" customClass="LocationsController" customModule="LNPopupControllerExample" customModuleProvider="target" sceneMemberID="viewController">
                     <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" layoutMarginsFollowReadableWidth="YES" alwaysBounceVertical="YES" dataMode="static" style="plain" separatorStyle="default" rowHeight="90" sectionHeaderHeight="28" sectionFooterHeight="28" id="aJL-nE-WRG">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                        <inset key="scrollIndicatorInsets" minX="0.0" minY="50" maxX="0.0" maxY="0.0"/>
-                        <view key="tableHeaderView" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" layoutMarginsFollowReadableWidth="YES" id="pNG-dh-qzg">
-                            <rect key="frame" x="0.0" y="0.0" width="393" height="65"/>
+                        <view key="tableHeaderView" contentMode="scaleToFill" id="hDr-0b-Tb3">
+                            <rect key="frame" x="0.0" y="0.0" width="393" height="0.0"/>
                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                            <subviews>
-                                <searchBar contentMode="redraw" preservesSuperviewLayoutMargins="YES" layoutMarginsFollowReadableWidth="YES" searchBarStyle="minimal" placeholder="Search for a place or address" translatesAutoresizingMaskIntoConstraints="NO" id="l4J-iT-MKq">
-                                    <rect key="frame" x="10" y="0.0" width="373" height="65"/>
-                                    <constraints>
-                                        <constraint firstAttribute="height" constant="65" id="inZ-NR-YbV"/>
-                                    </constraints>
-                                    <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
-                                </searchBar>
-                            </subviews>
-                            <constraints>
-                                <constraint firstAttribute="trailingMargin" secondItem="l4J-iT-MKq" secondAttribute="trailing" constant="-10" id="Yzw-KL-iIp"/>
-                                <constraint firstItem="l4J-iT-MKq" firstAttribute="leading" secondItem="pNG-dh-qzg" secondAttribute="leadingMargin" constant="-10" id="hb9-Mc-IHi"/>
-                                <constraint firstItem="l4J-iT-MKq" firstAttribute="centerY" secondItem="pNG-dh-qzg" secondAttribute="centerY" id="zfG-mO-IpY"/>
-                            </constraints>
+                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        </view>
+                        <view key="tableFooterView" contentMode="scaleToFill" id="fTr-0b-Tb4">
+                            <rect key="frame" x="0.0" y="0.0" width="393" height="1"/>
+                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         </view>
                         <sections>
                             <tableViewSection id="fJd-Yn-8mq">
@@ -64,6 +73,9 @@
                                             </subviews>
                                         </tableViewCellContentView>
                                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <connections>
+                                            <outlet property="selectedBackgroundView" destination="JXg-Hc-z1x" id="nWy-9e-im9"/>
+                                        </connections>
                                     </tableViewCell>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" textLabel="YFg-LF-k2d" detailTextLabel="aaO-Yd-xQO" style="IBUITableViewCellStyleSubtitle" id="CMG-iF-if1">
                                         <rect key="frame" x="0.0" y="205" width="393" height="90"/>
@@ -89,6 +101,9 @@
                                             </subviews>
                                         </tableViewCellContentView>
                                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <connections>
+                                            <outlet property="selectedBackgroundView" destination="gH5-l3-8ya" id="HKj-B7-A1l"/>
+                                        </connections>
                                     </tableViewCell>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" textLabel="OJa-Gr-emV" detailTextLabel="cOx-0L-Baz" style="IBUITableViewCellStyleSubtitle" id="wGX-td-kdB">
                                         <rect key="frame" x="0.0" y="295" width="393" height="90"/>
@@ -114,6 +129,9 @@
                                             </subviews>
                                         </tableViewCellContentView>
                                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <connections>
+                                            <outlet property="selectedBackgroundView" destination="pBy-Bs-xri" id="hHp-nJ-Mt2"/>
+                                        </connections>
                                     </tableViewCell>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" textLabel="BzK-EW-JJD" detailTextLabel="1Im-KD-s0N" style="IBUITableViewCellStyleSubtitle" id="R0F-Vi-FQs">
                                         <rect key="frame" x="0.0" y="385" width="393" height="90"/>
@@ -139,6 +157,9 @@
                                             </subviews>
                                         </tableViewCellContentView>
                                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <connections>
+                                            <outlet property="selectedBackgroundView" destination="1pO-Vz-Ohc" id="UR4-FD-wSj"/>
+                                        </connections>
                                     </tableViewCell>
                                 </cells>
                             </tableViewSection>
@@ -148,14 +169,91 @@
                             <outlet property="delegate" destination="i0p-MR-604" id="Pl3-5P-bE2"/>
                         </connections>
                     </tableView>
-                    <navigationItem key="navigationItem" id="2SO-M9-gUd"/>
+                    <navigationItem key="navigationItem" id="2SO-M9-gUd">
+                        <searchBar key="titleView" contentMode="redraw" preservesSuperviewLayoutMargins="YES" layoutMarginsFollowReadableWidth="YES" searchBarStyle="minimal" placeholder="Search for a place or address" id="l4J-iT-MKq">
+                            <rect key="frame" x="0.0" y="0.0" width="300" height="44"/>
+                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                            <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                        </searchBar>
+                    </navigationItem>
                     <nil key="simulatedStatusBarMetrics"/>
                     <connections>
                         <outlet property="searchBar" destination="l4J-iT-MKq" id="DKl-ow-j4f"/>
-                        <outlet property="trailingConstraint" destination="Yzw-KL-iIp" id="Isu-J6-4ku"/>
                     </connections>
                 </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="66n-0J-CHI" userLabel="First Responder" sceneMemberID="firstResponder"/>
+                <visualEffectView opaque="NO" contentMode="scaleToFill" id="JXg-Hc-z1x" userLabel="Selected Background View">
+                    <rect key="frame" x="0.0" y="0.0" width="393" height="90"/>
+                    <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                    <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" id="Mgy-Ti-HCH">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="90"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <view contentMode="scaleToFill" id="iJy-vL-NDV" userLabel="Fill">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="90"/>
+                                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            </view>
+                        </subviews>
+                    </view>
+                    <vibrancyEffect style="tertiaryFill">
+                        <blurEffect style="systemMaterial"/>
+                    </vibrancyEffect>
+                </visualEffectView>
+                <visualEffectView opaque="NO" contentMode="scaleToFill" id="gH5-l3-8ya" userLabel="Selected Background View">
+                    <rect key="frame" x="0.0" y="0.0" width="393" height="90"/>
+                    <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                    <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" id="Txe-A8-OCe">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="90"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <view contentMode="scaleToFill" id="smb-6j-wx4" userLabel="Fill">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="90"/>
+                                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            </view>
+                        </subviews>
+                    </view>
+                    <vibrancyEffect style="tertiaryFill">
+                        <blurEffect style="systemMaterial"/>
+                    </vibrancyEffect>
+                </visualEffectView>
+                <visualEffectView opaque="NO" contentMode="scaleToFill" id="pBy-Bs-xri" userLabel="Selected Background View">
+                    <rect key="frame" x="0.0" y="0.0" width="393" height="90"/>
+                    <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                    <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" id="knD-Vi-vSk">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="90"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <view contentMode="scaleToFill" id="uje-o9-qaK" userLabel="Fill">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="90"/>
+                                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            </view>
+                        </subviews>
+                    </view>
+                    <vibrancyEffect style="tertiaryFill">
+                        <blurEffect style="systemMaterial"/>
+                    </vibrancyEffect>
+                </visualEffectView>
+                <visualEffectView opaque="NO" contentMode="scaleToFill" id="1pO-Vz-Ohc" userLabel="Selected Background View">
+                    <rect key="frame" x="0.0" y="0.0" width="393" height="90"/>
+                    <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                    <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" id="LCS-bj-81u">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="90"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <view contentMode="scaleToFill" id="GwD-6M-k1B" userLabel="Fill">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="90"/>
+                                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            </view>
+                        </subviews>
+                    </view>
+                    <vibrancyEffect style="tertiaryFill">
+                        <blurEffect style="systemMaterial"/>
+                    </vibrancyEffect>
+                </visualEffectView>
             </objects>
             <point key="canvasLocation" x="1333.5877862595419" y="-9.1549295774647899"/>
         </scene>
