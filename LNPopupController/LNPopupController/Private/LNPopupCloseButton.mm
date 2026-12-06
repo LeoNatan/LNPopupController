@@ -15,6 +15,7 @@
 #import "_LNPopupGlassUtils.h"
 #import "_LNPopupSwizzlingUtils.h"
 #import "_LNPopupCatalystHelper.h"
+#import "UIView+LNPopupSupportPrivate.h"
 
 BOOL _LNPopupCloseButtonStyleIsGlass(LNPopupCloseButtonStyle style)
 {
@@ -101,12 +102,80 @@ __attribute__((objc_direct_members))
 
 @synthesize style=__style;
 
+static const CGFloat _LNPopupCloseButtonFlexCoefficient = 0.53;
+static void* _LNPopupCloseButtonFlexModifierKey = &_LNPopupCloseButtonFlexModifierKey;
+
+static CATransform3D _LNPopupCloseButtonDampenFlexTransform(CATransform3D transform)
+{
+	CATransform3D undampenedTransform = transform;
+	if(undampenedTransform.m11 == 0 || undampenedTransform.m22 == 0)
+	{
+		return transform;
+	}
+
+	//CATransform3DTranslate(CATransform3DMakeScale(sx, sy, 1), dx, dy)
+	//m11 = sx, m22 = sy
+	//m41 = sx · dx, m42 = sy · dy
+	
+	//The translation is applied after the scale so it is scaled with it. Reverse the scale, dampen the translation and reapply the scale.
+	CGFloat press = (transform.m11 + transform.m22) / 2.0;
+	transform.m11 = press + _LNPopupCloseButtonFlexCoefficient * (transform.m11 - press);
+	transform.m22 = press + _LNPopupCloseButtonFlexCoefficient * (transform.m22 - press);
+	transform.m41 = _LNPopupCloseButtonFlexCoefficient * transform.m41 / undampenedTransform.m11;
+	transform.m42 = _LNPopupCloseButtonFlexCoefficient * transform.m42 / undampenedTransform.m22;
+
+	return transform;
+}
+
 + (void)load
 {
 	@autoreleasepool
 	{
 		Method m = LNSwizzleClassGetInstanceMethod(self, @selector(_aPVFGR));
 		class_addMethod(self, NSSelectorFromString(LNPopupHiddenString("_actingParentViewForGestureRecognizers")), method_getImplementation(m), method_getTypeEncoding(m));
+
+		if(@available(iOS 27.0, *))
+		{
+			{
+				SEL sel = NSSelectorFromString(LNPopupHiddenString("addPresentationModifier:"));
+				Method m = class_getInstanceMethod(CALayer.class, sel);
+				if(m != NULL)
+				{
+					void (*orig)(id, SEL, id) = reinterpret_cast<decltype(orig)>(method_getImplementation(m));
+					method_setImplementation(m, imp_implementationWithBlock(^ (CALayer* _self, NSObject* modifier) {
+						static NSString* const keyPath = LNPopupHiddenString("keyPath");
+						static NSString* const additive = LNPopupHiddenString("additive");
+						
+						if([[modifier valueForKey:keyPath] isEqualToString:@"transform"] && [[modifier valueForKey:additive] boolValue] && [(UIView*)_self.delegate _ln_firstAncestorPassingTest:^BOOL(UIView* viewToTest) {
+							return [viewToTest isKindOfClass:LNPopupCloseButton.class];
+						} includingSelf:YES] != nil)
+						{
+							objc_setAssociatedObject(modifier, _LNPopupCloseButtonFlexModifierKey, @YES, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+						}
+
+						orig(_self, sel, modifier);
+					}));
+				}
+			}
+
+			{
+				Class cls = NSClassFromString(LNPopupHiddenString("CAPresentationModifier"));
+				SEL sel = NSSelectorFromString(LNPopupHiddenString("setValue:velocity:"));
+				Method m = class_getInstanceMethod(cls, sel);
+				if(m != NULL)
+				{
+					void (*orig)(id, SEL, id, id) = reinterpret_cast<decltype(orig)>(method_getImplementation(m));
+					method_setImplementation(m, imp_implementationWithBlock(^ (id _self, NSValue* transformValue, NSValue* velocityValue) {
+						if([objc_getAssociatedObject(_self, _LNPopupCloseButtonFlexModifierKey) boolValue] == YES)
+						{
+							transformValue = @(_LNPopupCloseButtonDampenFlexTransform(transformValue.CATransform3DValue));
+						}
+
+						orig(_self, sel, transformValue, velocityValue);
+					}));
+				}
+			}
+		}
 	}
 }
 
