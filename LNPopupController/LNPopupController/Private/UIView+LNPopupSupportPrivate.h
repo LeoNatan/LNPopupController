@@ -56,7 +56,7 @@ NSDirectionalEdgeInsets _LNDirectionalEdgeInsetsFromEdgeInsets(UIView* forView, 
 - (BOOL)_ln_isAncestorOfView:(UIView *)view;
 - (nullable UIView*)_ln_firstSubviewPassingTest:(BOOL(^)(UIView* viewToTest))test includingSelf:(BOOL)includeSelf;
 - (nullable UIView*)_ln_lastSubviewPassingTest:(BOOL(^)(UIView* viewToTest))test includingSelf:(BOOL)includeSelf;
-- (nullable UIView*)_ln_firstDescendantPassingTest:(BOOL(^)(UIView* viewToTest))test includingSelf:(BOOL)includeSelf;
+- (nullable UIView*)_ln_firstAncestorPassingTest:(BOOL(^)(UIView* viewToTest))test includingSelf:(BOOL)includeSelf;
 
 - (void)_ln_removeInteractionsFromSubviewTree;
 

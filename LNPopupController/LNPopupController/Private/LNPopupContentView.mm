@@ -222,8 +222,8 @@
 		if(LNPopupEnvironmentHasGlass())
 		{
 			auto vc = [_LNPopupContentViewLayoutEmptyController new];
-			_leadingBarItem = [[UIBarButtonItem alloc] initWithImage:[UIImage systemImageNamed:@"inset.filled.leadingthird.square"] style:UIBarButtonItemStylePlain target:nil action:nil];
-			_trailingBarItem = [[UIBarButtonItem alloc] initWithImage:[UIImage systemImageNamed:@"inset.filled.trailingthird.square"] style:UIBarButtonItemStylePlain target:nil action:nil];
+			_leadingBarItem = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemClose target:nil action:nil];
+			_trailingBarItem = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemClose target:nil action:nil];
 			
 #if defined(__IPHONE_27_1)
 			if(@available(iOS 27.1, *))
@@ -388,6 +388,43 @@
 	_LNPopupResolveCloseButtonStyleAndPositioning(_popupCloseButtonStyle, _popupCloseButtonPositioning, &_effectivePopupCloseButtonStyle, &_effectivePopupCloseButtonPositioning);
 
 	[self _configureButton];
+}
+
+- (CGSize)glassButtonSize
+{
+	CGSize rv = CGSizeMake(44.0, 44.0);
+	
+#if !TARGET_OS_MACCATALYST
+	if(@available(iOS 26.0, *))
+	{
+		
+		UIView* buttonView = [_LNPopupToolbar _viewForBarButtonItem:_leadingBarItem];
+		
+		if(LNPopupEnvironmentHasGlass() == NO)
+		{
+			return rv;
+		}
+		
+		if(buttonView.window == nil)
+		{
+			rv = [_layoutController.navigationBar.topItem.overflowPresentationSource frameInView:_layoutController.view].size;
+		}
+		else
+		{
+			UIView* platterView = [_LNPopupToolbar _platterForBarButtonItem:_leadingBarItem];
+			if(platterView != nil)
+			{
+				rv = platterView.bounds.size;
+			}
+			else
+			{
+				rv = CGRectInset(buttonView.bounds, -4, -4).size;
+			}
+		}
+	}
+#endif
+	
+	return rv;
 }
 
 - (void)_configureButton
@@ -778,6 +815,7 @@
 
 - (void)_layoutBarDidLayoutSubviews
 {
+	[self.popupCloseButton invalidateIntrinsicContentSize];
 	[self _repositionPopupCloseButtonAnimated:NO];
 }
 

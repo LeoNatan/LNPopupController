@@ -439,7 +439,7 @@ static CGFloat LNPopupCloseButtonGrabberWidth(void)
 #if TARGET_OS_MACCATALYST
 		rv = [_LNPopupCatalystHelper metricsForScene:self.window.windowScene].glassButtonSize;
 #else
-		rv = CGSizeMake(44, 44);
+		rv = _popupContentView.glassButtonSize;
 #endif
 	}
 	else if(self.effectiveStyle == LNPopupCloseButtonStyleRound)

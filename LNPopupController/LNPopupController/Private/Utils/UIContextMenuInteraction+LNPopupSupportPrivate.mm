@@ -44,7 +44,7 @@
 //_delegate_previewForDismissingForConfiguration:clientReturnedPreview:
 - (id)_ln_d_pFDFC:(id)arg1 cRP:(BOOL*)arg2
 {
-	if([self.view isKindOfClass:__ln_systemButtonBarButtonClass] && [self.view _ln_firstDescendantPassingTest:^BOOL(UIView * _Nonnull viewToTest) {
+	if([self.view isKindOfClass:__ln_systemButtonBarButtonClass] && [self.view _ln_firstAncestorPassingTest:^BOOL(UIView * _Nonnull viewToTest) {
 		return [viewToTest isKindOfClass:_LNPopupToolbar.class];
 	} includingSelf:YES])
 	{
@@ -61,7 +61,7 @@
 //_delegate_previewForHighlightingForConfiguration:
 - (id)_ln_d_pFHFC:(id)arg1
 {
-	if([self.view isKindOfClass:__ln_systemButtonBarButtonClass] && [self.view _ln_firstDescendantPassingTest:^BOOL(UIView * _Nonnull viewToTest) {
+	if([self.view isKindOfClass:__ln_systemButtonBarButtonClass] && [self.view _ln_firstAncestorPassingTest:^BOOL(UIView * _Nonnull viewToTest) {
 		return [viewToTest isKindOfClass:_LNPopupToolbar.class];
 	} includingSelf:YES])
 	{

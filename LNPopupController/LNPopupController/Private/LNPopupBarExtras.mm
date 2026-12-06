@@ -196,6 +196,15 @@ static void __setupFunction(void)
 	return itemView;
 }
 
++ (UIView*)_platterForBarButtonItem:(UIBarButtonItem*)barButtonItem
+{
+	static NSString* const platterClassSuffix = LNPopupHiddenString("PlatformGlassInteractionView");
+	
+	return [[self _viewForBarButtonItem:barButtonItem] _ln_firstAncestorPassingTest:^BOOL(UIView *viewToTest) {
+		return [NSStringFromClass(viewToTest.class) hasSuffix:platterClassSuffix];
+	} includingSelf:NO];
+}
+
 - (BOOL)_isViewDescendantOfToolbarItem:(UIView*)rv
 {
 	if(rv == nil)

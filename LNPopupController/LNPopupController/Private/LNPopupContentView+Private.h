@@ -14,7 +14,7 @@
 @interface _LNPopupContentViewLayoutEmptyController : UIViewController
 
 #if defined(__IPHONE_27_1)
-@property (nonatomic, readwrite) UIVerticalBarBehavior preferredVerticalBarBehavior API_AVAILABLE(ios(27.1), tvos(27.1), visionos(27.1));
+@property (nonatomic, readwrite) UIVerticalBarBehavior preferredVerticalBarBehavior API_AVAILABLE(ios(27.1));
 #endif
 
 @end
@@ -53,6 +53,8 @@
 - (void)_repositionPopupCloseButtonAnimated:(BOOL)animated;
 
 @property (nonatomic, getter=_applyScreenCorners, setter=_setApplyScreenCorners:) BOOL applyScreenCorners;
+
+@property (nonatomic, readonly) CGSize glassButtonSize;
 
 @end
 

@@ -1646,7 +1646,7 @@ static void* LNTabBarControllerWantsForcedAnimatedPopupBarLayout = &LNTabBarCont
 		}
 		
 		static NSString* className = LNPopupHiddenString("UITabHostedSearchContainer");
-		UIView* container = [possibleSearchBarTextField _ln_firstDescendantPassingTest:^BOOL(UIView * _Nonnull viewToTest) {
+		UIView* container = [possibleSearchBarTextField _ln_firstAncestorPassingTest:^BOOL(UIView * _Nonnull viewToTest) {
 			return [NSStringFromClass(viewToTest.class) containsString:className];
 		} includingSelf:NO];
 		if(container != nil && container.isHidden == NO)
@@ -2532,7 +2532,7 @@ static BOOL __ln_isPromotingPopupContentViews = NO;
 				static NSString* const columnContainerView = LNPopupHiddenString("ColumnContainerView");
 				
 				//iOS 27 places the "toolbar" as a subview of the split view controller's internal hierarchy instead of the navigation controller's.
-				UIView* newTarget = [target _ln_firstDescendantPassingTest:^BOOL(UIView * _Nonnull viewToTest) {
+				UIView* newTarget = [target _ln_firstAncestorPassingTest:^BOOL(UIView * _Nonnull viewToTest) {
 					return [NSStringFromClass(viewToTest.class) hasSuffix:columnContainerView];
 				} includingSelf:YES];
 				target = newTarget;

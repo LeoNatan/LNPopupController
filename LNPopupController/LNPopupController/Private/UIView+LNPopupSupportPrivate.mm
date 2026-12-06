@@ -440,7 +440,7 @@ void _LNNotify(UIView* self, NSMutableArray<LNInWindowBlock>* waiting)
 	return nil;
 }
 
-- (nullable UIView*)_ln_firstDescendantPassingTest:(BOOL(^)(UIView* viewToTest))test includingSelf:(BOOL)includeSelf
+- (nullable UIView*)_ln_firstAncestorPassingTest:(BOOL(^)(UIView* viewToTest))test includingSelf:(BOOL)includeSelf
 {
 	if(test(self) && includeSelf)
 	{

@@ -191,6 +191,7 @@ extern LNPopupBarStyle _LNPopupResolveBarStyleFromBarStyle(LNPopupBarStyle style
 
 - (BOOL)_isViewDescendantOfToolbarItem:(UIView*)view;
 +(UIView*)_viewForBarButtonItem:(UIBarButtonItem*)barButtonItem;
++(UIView*)_platterForBarButtonItem:(UIBarButtonItem*)barButtonItem;
 
 @end
 
