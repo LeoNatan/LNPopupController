@@ -184,6 +184,7 @@ __attribute__((objc_direct_members))
 	BOOL _dismissGestureStarted;
 	CGFloat _dismissStartingOffset;
 	CGFloat _dismissScrollViewStartingContentOffset;
+	BOOL _dismissScrollViewStartingContentOffsetCaptured;
 	LNPopupPresentationState _stateBeforeDismissStarted;
 	
 	BOOL _dismissalOverride;
@@ -1085,12 +1086,13 @@ __attribute__((objc_direct_members))
 				return;
 			}
 			
-			if(_dismissGestureStarted == NO)
+			if(_dismissScrollViewStartingContentOffsetCaptured == NO && possibleScrollView._ln_isAtTop == YES)
 			{
 				_dismissScrollViewStartingContentOffset = possibleScrollView.contentOffset.y;
+				_dismissScrollViewStartingContentOffsetCaptured = YES;
 			}
-			
-			if(_popupBar.frame.origin.y > _cachedOpenPopupFrame.origin.y)
+
+			if(_dismissScrollViewStartingContentOffsetCaptured == YES && _popupBar.frame.origin.y > _cachedOpenPopupFrame.origin.y)
 			{
 				possibleScrollView.contentOffset = CGPointMake(possibleScrollView.contentOffset.x, _dismissScrollViewStartingContentOffset);
 			}
@@ -1172,7 +1174,8 @@ __attribute__((objc_direct_members))
 		if(resolvedStyle == LNPopupInteractionStyleSnap && realTargetCenterY / self.popupBar.superview.bounds.size.height > _containerController.popupSnapPercent)
 		{
 			_dismissGestureStarted = NO;
-			
+			_dismissScrollViewStartingContentOffsetCaptured = NO;
+
 			pgr.enabled = NO;
 			pgr.enabled = YES;
 			
@@ -1268,6 +1271,7 @@ __attribute__((objc_direct_members))
 	}
 	
 	_dismissGestureStarted = NO;
+	_dismissScrollViewStartingContentOffsetCaptured = NO;
 }
 
 - (void)_popupBarPresentationByUserPanGestureHandler:(UIPanGestureRecognizer*)pgr
