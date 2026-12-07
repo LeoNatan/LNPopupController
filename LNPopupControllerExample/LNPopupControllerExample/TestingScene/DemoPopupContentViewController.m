@@ -116,9 +116,21 @@ void LNApplyTitleWithSettings(UIViewController* self)
 	}
 }
 
+- (UIViewController*)targetPopupContainerController
+{
+	UIViewController* controller = self;
+	while(controller != nil && controller.popupPresentationContainerViewController == nil)
+	{
+		controller = controller.parentViewController;
+	}
+	
+	return controller.popupPresentationContainerViewController;
+}
+
 - (void)_setPopupItemButtonsWithTraitCollection:(UITraitCollection*)collection animated:(BOOL)animated
 {
-	if(self.popupPresentationContainerViewController == nil)
+	UIViewController* target = self.targetPopupContainerController;
+	if(target == nil)
 	{
 		return;
 	}
@@ -127,7 +139,7 @@ void LNApplyTitleWithSettings(UIViewController* self)
 		NSLog(@"✓");
 	}];
 	
-	LNPopupItemSetStandardMusicControls(self.popupItem, self.popupPresentationContainerViewController.popupBar, true, animated, collection, action, action, action);
+	LNPopupItemSetStandardMusicControls(self.popupItem, target.popupBar, true, animated, collection, action, action, action);
 }
 
 - (BOOL)prefersStatusBarHidden
@@ -279,7 +291,7 @@ void LNApplyTitleWithSettings(UIViewController* self)
 		
 		self.view.backgroundColor = UIColor.blackColor;
 		
-		self.popupPresentationContainerViewController.popupBar.imageView.contentMode = UIViewContentModeScaleToFill;
+		self.targetPopupContainerController.popupBar.imageView.contentMode = UIViewContentModeScaleToFill;
 	}
 	else
 	{
@@ -429,7 +441,7 @@ void LNApplyTitleWithSettings(UIViewController* self)
 
 - (void)_closePopup
 {
-	[self.popupPresentationContainerViewController closePopupAnimated:YES completion:nil];
+	[self.targetPopupContainerController closePopupAnimated:YES completion:nil];
 }
 
 - (void)viewWillAppear:(BOOL)animated
