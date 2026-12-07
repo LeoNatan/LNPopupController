@@ -2132,6 +2132,11 @@ static void* LNTabBarControllerWantsForcedAnimatedPopupBarLayout = &LNTabBarCont
 		[self._ln_popupController_nocreate _popupBarMetricsDidChange:self._ln_popupController_nocreate.popupBar shouldLayout:NO];
 		//During the transition, animate the popup bar and content together with the tab bar transition.
 		[self._ln_popupController_nocreate _setContentToState:self._ln_popupController_nocreate.popupControllerInternalState];
+
+		if(transition != 1)
+		{
+			[self.view layoutIfNeeded];
+		}
 	};
 	
 	void (^completion)(id<UIViewControllerTransitionCoordinatorContext>) = ^ (id<UIViewControllerTransitionCoordinatorContext>  _Nonnull context) {
@@ -3216,6 +3221,20 @@ static BOOL __ln_isPromotingPopupContentViews = NO;
 		}
 		else
 		{
+			if(@available(iOS 26.0, *))
+			{
+				if(edge == UIRectEdgeBottom)
+				{
+					//During the transition, run an animation block to synchronize updates with the toolbar transition.
+					[UIView animateWithSpringDuration:0.416 bounce:0.25 initialSpringVelocity:0.0 delay:0.0 options:UIViewAnimationOptionAllowUserInteraction | UIViewAnimationOptionAllowAnimatedContent | UIViewAnimationOptionBeginFromCurrentState animations:^{
+						animations();
+						[self.view layoutIfNeeded];
+					} completion:completion];
+					
+					return;
+				}
+			}
+			
 			[UIView animateWithDuration:duration animations:animations completion:completion];
 		}
 	}
