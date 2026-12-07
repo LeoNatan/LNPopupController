@@ -30,7 +30,7 @@
 
 + (LNPopupViewCorners)cornersForContentView:(LNPopupContentView*)contentView;
 
-- (instancetype)initWithFrame:(CGRect)frame;
+- (instancetype)initWithContainerController:(UIViewController*)containerController;
 
 @property (nonatomic, strong, readwrite) LNPopupInteractionPanGestureRecognizer* popupInteractionGestureRecognizer;
 @property (nonatomic, strong, readwrite) LNPopupCloseButton* popupCloseButton;
@@ -43,6 +43,7 @@
 - (UIVisualEffect*)_currentEffect;
 
 @property (nonatomic, weak) UIViewController* currentPopupContentViewController;
+@property (nonatomic, weak, readonly) UIViewController* containerController;
 
 @property (nonatomic, strong) UIView* transitionView;
 

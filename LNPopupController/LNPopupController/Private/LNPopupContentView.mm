@@ -156,15 +156,29 @@
 	{
 		Method m = LNSwizzleClassGetInstanceMethod(self, @selector(safeAreaInsetsDidChange));
 		class_addMethod(self, NSSelectorFromString(LNPopupHiddenString("_updateSafeAreaInsets")), imp_implementationWithBlock(^{}), method_getTypeEncoding(m));
+		
+		if(@available(iOS 26.0, *))
+		{
+			SEL parentTraitEnvironmentSEL = NSSelectorFromString(LNPopupHiddenString("_parentTraitEnvironment"));
+			Method parentTraitEnvironmentMethod = class_getInstanceMethod(UIView.class, parentTraitEnvironmentSEL);
+			if(parentTraitEnvironmentMethod != NULL)
+			{
+				class_addMethod(self, parentTraitEnvironmentSEL, imp_implementationWithBlock(^ id (LNPopupContentView* _self) {
+					return _self.containerController;
+				}), method_getTypeEncoding(parentTraitEnvironmentMethod));
+			}
+		}
 	}
 }
 
-- (instancetype)initWithFrame:(CGRect)frame
+- (instancetype)initWithContainerController:(UIViewController*)containerController
 {
-	self = [super initWithFrame:frame];
+	self = [super initWithFrame:containerController.view.bounds];
 	
 	if(self)
 	{
+		_containerController = containerController;
+		
 		_effectView = [[UIVisualEffectView alloc] initWithEffect:nil];
 		_effectView.frame = self.bounds;
 		_effectView.autoresizingMask = UIViewAutoresizingNone;

@@ -1564,7 +1564,7 @@ __attribute__((objc_direct_members))
 		return _popupContentView;
 	}
 	
-	_popupContentView = [[LNPopupContentView alloc] initWithFrame:_containerController.view.bounds];
+	_popupContentView = [[LNPopupContentView alloc] initWithContainerController:_containerController];
 	_popupContentView.clipsToBounds = YES;
 	[_popupContentView.popupCloseButton addTarget:self action:@selector(_closePopupContent) forControlEvents:UIControlEventTouchUpInside];
 	
