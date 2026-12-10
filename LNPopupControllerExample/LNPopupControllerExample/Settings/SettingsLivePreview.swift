@@ -12,12 +12,14 @@ import SwiftUI
 
 import LNPopupController
 
+@available(iOS 17.0, *)
 struct SettingsLivePreview: View {
 	var body: some View {
 		SettingsLivePreviewRepresentable()
 	}
 }
 
+@available(iOS 17.0, *)
 fileprivate struct SettingsLivePreviewRepresentable: UIViewControllerRepresentable {
 	let settings = PopupSettings()
 
@@ -26,7 +28,19 @@ fileprivate struct SettingsLivePreviewRepresentable: UIViewControllerRepresentab
 	}
 
 	func updateUIViewController(_ uiViewController: SettingsLivePreviewViewController, context: Context) {
+		applyEnvironmentTraits(to: uiViewController, from: context.environment)
 		uiViewController.apply(settings)
+	}
+
+	func applyEnvironmentTraits(to controller: UIViewController, from environment: EnvironmentValues) {
+		controller.traitOverrides.userInterfaceStyle = UIUserInterfaceStyle(environment.colorScheme)
+		controller.traitOverrides.accessibilityContrast = UIAccessibilityContrast(environment.colorSchemeContrast)
+		controller.traitOverrides.preferredContentSizeCategory = UIContentSizeCategory(environment.dynamicTypeSize)
+		controller.traitOverrides.layoutDirection = UITraitEnvironmentLayoutDirection(environment.layoutDirection)
+		controller.traitOverrides.legibilityWeight = UILegibilityWeight(environment.legibilityWeight)
+		controller.traitOverrides.horizontalSizeClass = UIUserInterfaceSizeClass(environment.horizontalSizeClass)
+		controller.traitOverrides.verticalSizeClass = UIUserInterfaceSizeClass(environment.verticalSizeClass)
+		controller.traitOverrides.displayScale = environment.displayScale
 	}
 
 	func sizeThatFits(_ proposal: ProposedViewSize, uiViewController: SettingsLivePreviewViewController, context: Context) -> CGSize? {
@@ -34,6 +48,7 @@ fileprivate struct SettingsLivePreviewRepresentable: UIViewControllerRepresentab
 	}
 }
 
+@available(iOS 17.0, *)
 fileprivate class SettingsLivePreviewViewController: UIViewController {
 	struct ContentKey: Equatable {
 		let transitionType: Int

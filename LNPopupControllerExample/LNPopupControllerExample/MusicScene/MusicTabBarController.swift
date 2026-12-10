@@ -32,7 +32,17 @@ class MusicTabBarController: UITabBarController {
 	override var supportedInterfaceOrientations : UIInterfaceOrientationMask {
 		return .portrait
 	}
-	
+
+	@available(iOS 27.1, *)
+	override var preferredVerticalBarBehavior: UIVerticalBarBehavior {
+		UIVerticalBarBehavior(rawValue: UserDefaults.settings.integer(forKey: .duoVerticalBarBehavior))!
+	}
+
+	@available(iOS 27.1, *)
+	override var childForPreferredVerticalBarBehavior: UIViewController? {
+		nil
+	}
+
 	var disableSearchTab: Bool {
 		UserDefaults.settings.bool(forKey: .disableSearchTab)
 	}
