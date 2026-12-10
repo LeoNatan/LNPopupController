@@ -105,6 +105,104 @@ static BOOL __ln_hackApplied = NO;
 			rv.size.width = maxX - minX;
 		}
 
+#if defined(__IPHONE_27_1)
+		//Fix bent landscape iPhone Duo with vertical bar disabled layout bugs 🤦‍♂️🤦‍♂️
+		if(@available(iOS 27.1, *))
+		{
+			if(hasVerticalBarEdge == NO && CGRectIsEmpty(rv) == NO)
+			{
+				BOOL hasActiveDivisionRegion = NO;
+				for(UIViewReservedRegion* region in [self reservedRegionsOfKind:UIViewReservedRegionKind.divisionRegionKind])
+				{
+					if(region.isActive)
+					{
+						hasActiveDivisionRegion = YES;
+						break;
+					}
+				}
+
+				static Class platterClass = NSClassFromString(LNPopupHiddenString("UIKit._UITabBarPlatterView"));
+				static Class itemPlatterClass = NSClassFromString(LNPopupHiddenString("UIKit._UITabBarItemPlatterView"));
+				static Class auxiliaryClass = NSClassFromString(LNPopupHiddenString("UIKit._UITabBarAuxiliaryView"));
+
+				if(hasActiveDivisionRegion && self._ln_wantsMinimizedPopupBar)
+				{
+					if(CGRectIsEmpty(searchFieldFrame))
+					{
+						CGRect platterFrame = CGRectNull;
+						CGRect buttonFrame = CGRectNull;
+						for(UIView* subview in self.subviews)
+						{
+							if([subview isKindOfClass:auxiliaryClass])
+							{
+								buttonFrame = subview.frame;
+								for(UIView* auxiliarySubview in subview.subviews)
+								{
+									CGRect frame = [subview convertRect:auxiliarySubview.frame toView:self];
+									if(CGRectGetWidth(frame) > 0 && CGRectGetWidth(frame) < CGRectGetWidth(buttonFrame))
+									{
+										buttonFrame = frame;
+									}
+								}
+							}
+							else if([subview isMemberOfClass:platterClass])
+							{
+								platterFrame = subview.frame;
+							}
+						}
+
+						if(CGRectIsNull(buttonFrame) == NO)
+						{
+							CGFloat spacing = 0.0;
+							if(CGRectIsNull(platterFrame) == NO)
+							{
+								spacing = MAX(0.0, MAX(CGRectGetMinX(rv) - CGRectGetMaxX(platterFrame), CGRectGetMinX(platterFrame) - CGRectGetMaxX(rv)));
+							}
+
+							if(CGRectGetMinX(buttonFrame) >= CGRectGetMaxX(rv))
+							{
+								rv.size.width = CGRectGetMinX(buttonFrame) - spacing - CGRectGetMinX(rv);
+							}
+							else if(CGRectGetMaxX(buttonFrame) <= CGRectGetMinX(rv))
+							{
+								CGFloat maxX = CGRectGetMaxX(rv);
+								rv.origin.x = CGRectGetMaxX(buttonFrame) + spacing;
+								rv.size.width = maxX - rv.origin.x;
+							}
+						}
+					}
+				}
+				else if(hasActiveDivisionRegion)
+				{
+					BOOL hasSearchField = CGRectIsEmpty(searchFieldFrame) == NO;
+					CGRect contentFrame = hasSearchField ? searchFieldFrame : CGRectNull;
+					for(UIView* subview in self.subviews)
+					{
+						BOOL isItemPlatter = [subview isKindOfClass:itemPlatterClass];
+						if(hasSearchField)
+						{
+							if([subview isMemberOfClass:platterClass])
+							{
+								contentFrame = CGRectUnion(contentFrame, subview.frame);
+							}
+						}
+						else if(isItemPlatter || [subview isKindOfClass:auxiliaryClass])
+						{
+							contentFrame = CGRectUnion(contentFrame, subview.frame);
+						}
+					}
+
+					if(CGRectIsNull(contentFrame) == NO && CGRectGetMinY(rv) >= CGRectGetMinY(contentFrame))
+					{
+						rv.origin.x = CGRectGetMinX(contentFrame);
+						rv.size.width = CGRectGetWidth(contentFrame);
+						rv.origin.y = CGRectGetMinY(contentFrame) - 8.0 - CGRectGetHeight(rv);
+					}
+				}
+			}
+		}
+#endif
+
 		return rv;
 	}
 	
