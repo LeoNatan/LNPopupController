@@ -20,13 +20,14 @@ BOOL LNPopupEnvironmentHasGlass(void)
 		if(@available(iOS 27.0, *))
 		{
 			//iOS 27 does not honor UIDesignRequiresCompatibility.
-			rv = YES;
+			rv = [UIGlassEffect respondsToSelector:@selector(effectWithStyle:)];
 		}
 		else
 #endif
 			if(@available(iOS 26.0, *))
 		{
-			rv = ![[NSBundle.mainBundle objectForInfoDictionaryKey:@"UIDesignRequiresCompatibility"] boolValue];
+			rv = [UIGlassEffect respondsToSelector:@selector(effectWithStyle:)]
+				&& ![[NSBundle.mainBundle objectForInfoDictionaryKey:@"UIDesignRequiresCompatibility"] boolValue];
 		}
 		else
 		{
