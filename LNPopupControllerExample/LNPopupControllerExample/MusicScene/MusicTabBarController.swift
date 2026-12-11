@@ -30,6 +30,11 @@ class MusicTabBarController: UITabBarController {
 	var convertedTabs = [UITab]()
 	
 	override var supportedInterfaceOrientations : UIInterfaceOrientationMask {
+#if LNPOPUP
+		if popupPresentationState == .open {
+			return .allButUpsideDown
+		}
+#endif
 		return .portrait
 	}
 
@@ -109,6 +114,7 @@ class MusicTabBarController: UITabBarController {
 		popupBar.tintColor = .label
 		
 		popupInteractionStyle = .automatic
+		popupPresentationDelegate = self
 		
 		let popupContentController: UIViewController
 		if #available(iOS 26.0, *), ProcessInfo.processInfo.isMacCatalystApp {
@@ -139,3 +145,16 @@ class MusicTabBarController: UITabBarController {
 #endif
 	}
 }
+
+#if LNPOPUP
+@available(iOS 18.0, *)
+extension MusicTabBarController: LNPopupPresentationDelegate {
+	func popupPresentationController(_ popupPresentationController: UIViewController, didOpenPopupWithContentController popupContentController: UIViewController, animated: Bool) {
+		setNeedsUpdateOfSupportedInterfaceOrientations()
+	}
+	
+	func popupPresentationController(_ popupPresentationController: UIViewController, didClosePopupWithContentController popupContentController: UIViewController, animated: Bool) {
+		setNeedsUpdateOfSupportedInterfaceOrientations()
+	}
+}
+#endif

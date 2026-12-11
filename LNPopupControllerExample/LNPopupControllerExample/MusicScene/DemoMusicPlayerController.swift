@@ -31,6 +31,9 @@ class DemoMusicPlayerController<PlatformPlayerView: View & PlaybackStateContaine
 	let accessibilityDateComponentsFormatter = DateComponentsFormatter()
 	var timer : Timer?
 	var popupCloseButton: LNPopupCloseButton?
+	var closeButtonRegularTopConstraint: NSLayoutConstraint?
+	var closeButtonCompactTopConstraint: NSLayoutConstraint?
+	var closeButtonRegularSizeTopConstraint: NSLayoutConstraint?
 	
 	lazy var vibrancyView : UIVisualEffectView = {
 		let background = self.view.viewWithTag(666)!
@@ -177,25 +180,64 @@ class DemoMusicPlayerController<PlatformPlayerView: View & PlaybackStateContaine
 			
 			popupCloseButton.translatesAutoresizingMaskIntoConstraints = false
 			
+			popupCloseButton.centerXAnchor.constraint(equalTo: view.centerXAnchor).isActive = true
+			
 			let legacy = { [self] in
-				NSLayoutConstraint.activate([
-					popupCloseButton.centerXAnchor.constraint(equalTo: view.safeAreaLayoutGuide.centerXAnchor),
-					popupCloseButton.topAnchor.constraint(equalTo: vibrancyView.layoutMarginsGuide.topAnchor, constant: 4),
-				])
+				closeButtonRegularTopConstraint = popupCloseButton.topAnchor.constraint(equalTo: vibrancyView.layoutMarginsGuide.topAnchor, constant: -4.6)
 			}
 			
 #if canImport(UIKit, _version: 9127.0.85)
 			if #available(iOS 27.2, *) {
-				NSLayoutConstraint.activate([
-					popupCloseButton.centerXAnchor.constraint(equalTo: view.safeAreaLayoutGuide.centerXAnchor),
-					popupCloseButton.topAnchor.constraint(equalTo: vibrancyView.layoutGuide(for: .bar(onEdge: UIRectEdge.top, extent: 0.0)).topAnchor, constant: 4),
-				])
+				closeButtonRegularTopConstraint = popupCloseButton.topAnchor.constraint(equalTo: view.topAnchor)
 			} else {
 				legacy()
 			}
 #else
 			legacy()
 #endif
+			
+			closeButtonCompactTopConstraint = popupCloseButton.topAnchor.constraint(equalTo: view.topAnchor, constant: 8)
+			closeButtonRegularSizeTopConstraint = popupCloseButton.topAnchor.constraint(equalTo: view.topAnchor, constant: 14.1)
+		}
+		
+		let size = view.bounds.size
+		closeButtonCompactTopConstraint?.constant = size.height >= 440 ? 9.7 : 8
+		closeButtonRegularSizeTopConstraint?.constant = size.width >= 600 ? 14.1 : 14.6
+		
+#if canImport(UIKit, _version: 9127.0.85)
+		if #available(iOS 27.2, *), let window = view.window {
+			closeButtonRegularTopConstraint?.constant = window.layoutGuide(for: .bar(onEdge: UIRectEdge.top, extent: 0.0)).layoutFrame.minY - 4.6
+		}
+#endif
+		
+		let windowSafeAreaInsets = view.window?.safeAreaInsets ?? view.safeAreaInsets
+		
+		let isRightToLeft = view.effectiveUserInterfaceLayoutDirection == .rightToLeft
+		let layoutSafeAreaInsets = EdgeInsets(top: windowSafeAreaInsets.top, leading: isRightToLeft ? windowSafeAreaInsets.right : windowSafeAreaInsets.left, bottom: windowSafeAreaInsets.bottom, trailing: isRightToLeft ? windowSafeAreaInsets.left : windowSafeAreaInsets.right)
+		if playerView.playbackState.layoutSafeAreaInsets != layoutSafeAreaInsets {
+			playerView.playbackState.layoutSafeAreaInsets = layoutSafeAreaInsets
+		}
+		
+		let activeTopConstraint: NSLayoutConstraint?
+		if size.width > size.height && size.height < 500 {
+			activeTopConstraint = closeButtonCompactTopConstraint
+		} else if size.width >= 600 || size.height / size.width < 1.8 {
+			activeTopConstraint = closeButtonRegularSizeTopConstraint
+		} else {
+			activeTopConstraint = closeButtonRegularTopConstraint
+		}
+		if let activeTopConstraint, activeTopConstraint.isActive == false {
+			NSLayoutConstraint.deactivate([closeButtonRegularTopConstraint, closeButtonCompactTopConstraint, closeButtonRegularSizeTopConstraint].compactMap { $0 }.filter { $0 !== activeTopConstraint })
+			activeTopConstraint.isActive = true
+		}
+		
+		var closeButtonMaxY: CGFloat = 0
+		if let popupCloseButton, popupCloseButton.superview != nil {
+			vibrancyView.layoutIfNeeded()
+			closeButtonMaxY = popupCloseButton.convert(popupCloseButton.bounds, to: view).maxY
+		}
+		if playerView.playbackState.closeButtonMaxY != closeButtonMaxY {
+			playerView.playbackState.closeButtonMaxY = closeButtonMaxY
 		}
 	}
 	
@@ -247,7 +289,7 @@ class DemoMusicPlayerController<PlatformPlayerView: View & PlaybackStateContaine
 	@objc func _timerTicked(_ timer: Timer) {
 		defer {
 			popupItem.accessibilityProgressLabel = NSLocalizedString("Playback Progress", comment: "")
-			let totalTime = TimeInterval(250)
+			let totalTime = playerView.playbackState.duration
 			popupItem.accessibilityProgressValue = "\(accessibilityDateComponentsFormatter.string(from: TimeInterval(popupItem.progress) * totalTime)!) \(NSLocalizedString("of", comment: "")) \(accessibilityDateComponentsFormatter.string(from: totalTime)!)"
 		}
 		
