@@ -922,30 +922,19 @@
 	targetVC.popupBar.limitFloatingContentWidth = [NSUserDefaults.settingDefaults boolForKey:PopupSettingLimitFloatingWidth];
 	targetVC.popupBar.inheritsBottomBarMetrics = [NSUserDefaults.settingDefaults boolForKey:PopupSettingMinimizationEnabled];
 
-	NSNumber* effectOverride = [NSUserDefaults.settingDefaults objectForKey:PopupSettingVisualEffectViewBlurEffect];
-	if(effectOverride != nil && effectOverride.integerValue != 0xffff && (effectOverride.integerValue >= 0 || LNPopupSettingsHasOS26Glass()))
+	BOOL isFloating = targetVC.popupBar.effectiveBarStyle == LNPopupBarStyleFloating || targetVC.popupBar.effectiveBarStyle == LNPopupBarStyleFloatingCompact;
+	UIBlurEffect* backgroundEffect = isFloating ? nil : PopupSettingsCurrentBackgroundEffect();
+	if(backgroundEffect != nil)
 	{
-		if(@available(iOS 26.0, *))
-		if(effectOverride.integerValue < 0 && LNPopupSettingsHasOS26Glass())
+		targetVC.popupBar.inheritsAppearanceFromDockingView = NO;
+		targetVC.popupBar.standardAppearance.backgroundEffect = backgroundEffect;
+	}
+	else
+	{
+		UIVisualEffect* floatingBackgroundEffect = PopupSettingsCurrentFloatingBackgroundEffect();
+		if(floatingBackgroundEffect != nil)
 		{
-			NSInteger glassStyle = labs(effectOverride.integerValue) - 1;
-			UIGlassEffect* glassEffect = [UIGlassEffect effectWithStyle:glassStyle];
-			glassEffect.interactive = YES;
-			//Always floating
-			targetVC.popupBar.standardAppearance.floatingBackgroundEffect = glassEffect;
-		}
-		
-		if(effectOverride.integerValue >= 0)
-		{
-			if(targetVC.popupBar.effectiveBarStyle == LNPopupBarStyleFloating || targetVC.popupBar.effectiveBarStyle == LNPopupBarStyleFloatingCompact)
-			{
-				targetVC.popupBar.standardAppearance.floatingBackgroundEffect = [UIBlurEffect effectWithStyle:effectOverride.integerValue];
-			}
-			else
-			{
-				targetVC.popupBar.inheritsAppearanceFromDockingView = NO;
-				targetVC.popupBar.standardAppearance.backgroundEffect = [UIBlurEffect effectWithStyle:effectOverride.integerValue];
-			}
+			targetVC.popupBar.standardAppearance.floatingBackgroundEffect = floatingBackgroundEffect;
 		}
 	}
 	
@@ -980,18 +969,9 @@
 		targetVC.popupBar.standardAppearance = appearance;
 	}
 	
-	if([NSUserDefaults.settingDefaults boolForKey:PopupSettingShineEnabled])
+	if(NSProcessInfo.processInfo.operatingSystemVersion.majorVersion < 27 && [NSUserDefaults.settingDefaults boolForKey:PopupSettingShineEnabled])
 	{
-		if(@available(iOS 27.0, *))
-		{
-			UIGlassEffect* glass = UIGlassEffect.shinyGlass;
-			glass.interactive = YES;
-			targetVC.popupBar.standardAppearance.floatingBackgroundEffect = glass;
-		}
-		else
-		{
-			targetVC.popupBar.standardAppearance.floatingBarShineEnabled = YES;
-		}
+		targetVC.popupBar.standardAppearance.floatingBarShineEnabled = YES;
 	}
 	
 	targetVC.popupBar.standardAppearance.marqueeScrollEnabled = [NSUserDefaults.settingDefaults boolForKey:PopupSettingMarqueeEnabled];

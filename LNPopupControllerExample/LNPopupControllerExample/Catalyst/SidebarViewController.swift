@@ -140,6 +140,7 @@ class SidebarViewController: UICollectionViewController {
 				}
 				
 				let settings = UINavigationController(rootViewController: SettingsViewController())
+				settings.view.backgroundColor = .clear
 				settings.modalPresentationStyle = .popover
 				settings.popoverPresentationController?.sourceItem = action.sender as? UIPopoverPresentationControllerSourceItem
 				vc.present(settings, animated: true)

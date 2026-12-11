@@ -13,14 +13,7 @@ import SwiftUI
 import LNPopupController
 
 @available(iOS 17.0, *)
-struct SettingsLivePreview: View {
-	var body: some View {
-		SettingsLivePreviewRepresentable()
-	}
-}
-
-@available(iOS 17.0, *)
-fileprivate struct SettingsLivePreviewRepresentable: UIViewControllerRepresentable {
+struct SettingsLivePreview: UIViewControllerRepresentable {
 	let settings = PopupSettings()
 
 	func makeUIViewController(context: Context) -> SettingsLivePreviewViewController {
@@ -32,7 +25,7 @@ fileprivate struct SettingsLivePreviewRepresentable: UIViewControllerRepresentab
 		uiViewController.apply(settings)
 	}
 
-	func applyEnvironmentTraits(to controller: UIViewController, from environment: EnvironmentValues) {
+	func applyEnvironmentTraits(to controller: SettingsLivePreviewViewController, from environment: EnvironmentValues) {
 		controller.traitOverrides.userInterfaceStyle = UIUserInterfaceStyle(environment.colorScheme)
 		controller.traitOverrides.accessibilityContrast = UIAccessibilityContrast(environment.colorSchemeContrast)
 		controller.traitOverrides.preferredContentSizeCategory = UIContentSizeCategory(environment.dynamicTypeSize)
@@ -49,7 +42,7 @@ fileprivate struct SettingsLivePreviewRepresentable: UIViewControllerRepresentab
 }
 
 @available(iOS 17.0, *)
-fileprivate class SettingsLivePreviewViewController: UIViewController {
+class SettingsLivePreviewViewController: UIViewController {
 	struct ContentKey: Equatable {
 		let transitionType: Int
 		let disableDemoSceneColors: Bool
@@ -166,22 +159,15 @@ fileprivate class SettingsLivePreviewViewController: UIViewController {
 		popupBar.limitFloatingContentWidth = settings.limitFloatingWidth
 		popupBar.inheritsBottomBarMetrics = settings.minimizationEnabled
 
-		let effectOverride = settings.blurEffectStyle.rawValue
-		if effectOverride != UIBlurEffect.Style.default.rawValue && (effectOverride >= 0 || LNPopupSettingsHasOS26Glass()) {
-			if #available(iOS 26.0, *), effectOverride < 0 && LNPopupSettingsHasOS26Glass() {
-				let glassEffect = UIGlassEffect(style: UIGlassEffect.Style(rawValue: abs(effectOverride) - 1)!)
-				glassEffect.isInteractive = true
-				popupBar.standardAppearance.floatingBackgroundEffect = glassEffect
-			}
-
-			if effectOverride >= 0 {
-				if popupBar.effectiveBarStyle == .floating || popupBar.effectiveBarStyle == .floatingCompact {
-					popupBar.standardAppearance.floatingBackgroundEffect = UIBlurEffect(style: settings.blurEffectStyle)
-				} else {
-					popupBar.inheritsAppearanceFromDockingView = false
-					popupBar.standardAppearance.backgroundEffect = UIBlurEffect(style: settings.blurEffectStyle)
-				}
-			}
+		_ = settings.blurEffectStyle
+		_ = settings.shineEnabled
+		
+		let isFloating = popupBar.effectiveBarStyle == .floating || popupBar.effectiveBarStyle == .floatingCompact
+		if !isFloating, let backgroundEffect = UIVisualEffect.currentPopupBackground {
+			popupBar.inheritsAppearanceFromDockingView = false
+			popupBar.standardAppearance.backgroundEffect = backgroundEffect
+		} else if let floatingBackgroundEffect = UIVisualEffect.currentPopupFloatingBackground {
+			popupBar.standardAppearance.floatingBackgroundEffect = floatingBackgroundEffect
 		}
 
 		if settings.enableCustomizations {
@@ -210,14 +196,8 @@ fileprivate class SettingsLivePreviewViewController: UIViewController {
 			popupBar.standardAppearance = appearance
 		}
 
-		if settings.shineEnabled {
-			if #available(iOS 27.0, *) {
-				let glass = UIGlassEffect.shiny
-				glass.isInteractive = true
-				popupBar.standardAppearance.floatingBackgroundEffect = glass
-			} else {
-				popupBar.standardAppearance.isFloatingBarShineEnabled = true
-			}
+		if #unavailable(iOS 27.0), settings.shineEnabled {
+			popupBar.standardAppearance.isFloatingBarShineEnabled = true
 		}
 
 		popupBar.standardAppearance.marqueeScrollEnabled = settings.marqueeEnabled
