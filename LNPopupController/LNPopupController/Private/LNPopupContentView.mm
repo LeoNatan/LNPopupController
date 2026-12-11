@@ -231,7 +231,12 @@
 		{
 			self.traitOverrides.userInterfaceLevel = UIUserInterfaceLevelElevated;
 		}
-		
+
+		if(@available(iOS 26.0, *))
+		{
+			[self addInteraction:[UIScrollEdgeElementContainerInteraction new]];
+		}
+
 #if !TARGET_OS_MACCATALYST
 		if(LNPopupEnvironmentHasGlass())
 		{
