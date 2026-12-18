@@ -1,5 +1,5 @@
 // swift-tools-version:6.2
-// LNPopupController:4.6.6
+// LNPopupController:4.6.7
 
 import PackageDescription
 import Foundation
